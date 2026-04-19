@@ -1,0 +1,202 @@
+<div class="intro-screen" *ngIf="!showDashboard">
+  <div class="terminal">
+    <div class="loader" *ngIf="!showUnlockButton"></div>
+    <p class="typing-text">{{ introText }}</p>
+    <button 
+      class="unlock-btn fade-in" 
+      *ngIf="showUnlockButton" 
+      (click)="iniciarDashboard()">
+      Desbloquear Sorpresa
+    </button>
+  </div>
+</div>
+
+<div class="dashboard-wrapper" *ngIf="showDashboard">
+  
+  <div class="hearts-bg">
+    <div *ngFor="let heart of heartsList" 
+         class="heart"
+         [style.left]="heart.left"
+         [style.fontSize]="heart.size"
+         [style.animationDuration]="heart.duration"
+         [style.animationDelay]="heart.delay"
+         [style.transform]="'scale(' + heart.scale + ')'">
+      ❤
+    </div>
+  </div>
+
+  <div class="content fade-in">
+    <header>
+      <h1>Reporte de Impacto 2026</h1>
+      <p class="subtitle">Feliz Cumpleaños Mi Amor ❤️</p>
+    </header>
+
+    <div class="system-controls">
+      <div class="control-item">
+        <span class="control-label">MODO PULSO REALISTA</span>
+        <label class="switch">
+          <input type="checkbox" (change)="toggleVibration($event)">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+
+    <section class="playlist-section">
+      <h2>Nuestra Playlist 2026 🎵</h2>
+      <div class="stories-grid">
+        
+        <div class="music-player-container">
+          <div class="back-layer">
+            <a href="https://open.spotify.com/intl-es/track/7erD8TKGNjHhNDqKAkEhMI?si=335a07fd34ac4031" target="_blank" class="play-link">
+              <div class="play-circle"><span class="play-icon">▶</span></div>
+              <p>Escuchar ahora</p>
+            </a>
+          </div>
+          <div class="front-card yellow-mood">
+            <p class="story-tag">Una sorpresa más ✨</p>
+            <div class="album-art-wrapper">
+              <img src="assets/portada_lua.jpg" alt="LÚA" class="album-cover">
+            </div>
+            <div class="song-details">
+              <h4>Pensando en Ti</h4>
+              <p>LÚA</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-player-container">
+          <div class="back-layer">
+            <a href="https://open.spotify.com/intl-es/track/7wDDpvr6MwQ5OzGAVSCN5l?si=e3b8763906f4472f" target="_blank" class="play-link">
+              <div class="play-circle"><span class="play-icon">▶</span></div>
+              <p>¡Feliz Cumple! 🎂</p>
+            </a>
+          </div>
+          <div class="front-card yellow-mood">
+            <p class="story-tag">Te amo con toda mi alma</p>
+            <div class="album-art-wrapper">
+              <img src="assets/portada_carlos.jpg" alt="Carlos Rivera" class="album-cover">
+            </div>
+            <div class="song-details">
+              <h4>Larga Vida</h4>
+              <p>Carlos Rivera</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-player-container">
+          <div class="back-layer">
+            <a href="https://open.spotify.com/intl-es/track/2FSMtTgsTxHfMb90fVFvsx?si=f4abd57f41864b9f" target="_blank" class="play-link">
+              <div class="play-circle"><span class="play-icon">▶</span></div>
+              <p>Nuestra canción ❤️</p>
+            </a>
+          </div>
+          <div class="front-card yellow-mood">
+            <p class="story-tag">Nuestra dedicatoria</p>
+            <div class="album-art-wrapper">
+              <img src="assets/portada_lucah.jpg" alt="Sin Maquillar" class="album-cover">
+            </div>
+            <div class="song-details">
+              <h4>Sin Maquillar</h4>
+              <p>Andrés Obregón</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="voice-message-section">
+      <div class="voice-card">
+        <div class="voice-header">
+          <span class="pulse-dot" [class.active]="isAudioPlaying"></span>
+          <p>ESTADO: MENSAJE ENCRIPTADO RECIBIDO_</p>
+        </div>
+        
+        <div class="audio-visualizer">
+          <div *ngFor="let altura of visualizerData" 
+               class="real-bar" 
+               [style.height.px]="altura">
+          </div>
+        </div>
+
+        <button class="play-voice-btn" (click)="toggleAudio()">
+          {{ isAudioPlaying ? '⏸ PAUSAR MENSAJE' : '▶ REPRODUCIR AUDIO_MEMORIA' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="vital-status-section">
+      <div class="heart-monitor-card">
+        <div class="heart-container">
+          <div class="main-heart">❤️</div>
+          <div class="heart-echo"></div>
+        </div>
+        <div class="status-info">
+          <span class="status-badge">SISTEMA: ESTABLE</span>
+          <h3>Frecuencia Cardíaca</h3>
+          <p>Sincronizada con Karen</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="memory-vault-section">
+      <div class="vault-header">
+        <h2><span class="lock-icon">🔒</span> Accediendo a Bóveda Clasificada...</h2>
+        <p class="subtitle">> Directorio: /memorias/2024-2026</p>
+      </div>
+
+      <div class="vault-grid">
+        
+        <div class="memory-file">
+          <div class="file-cover">
+            <span class="file-icon">📁</span>
+            <p>ARCHIVO_01.dat</p>
+            <small>Estatus: Encriptado</small>
+          </div>
+          <div class="file-content">
+            <img src="assets/viaje1.jpeg" alt="Nuestro primer viaje" class="real-photo"> 
+            <div class="memory-data">
+              <h4>El Primer Viaje</h4>
+              <p>Ubicación: Clasificada</p>
+              <p class="highlight">Nivel de felicidad: Máximo</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-file">
+          <div class="file-cover">
+            <span class="file-icon">📁</span>
+            <p>ARCHIVO_02.dat</p>
+            <small>Estatus: Encriptado</small>
+          </div>
+          <div class="file-content">
+            <img src="assets/loja.jpeg" alt="Recuerdos en Loja" class="real-photo"> 
+            <div class="memory-data">
+              <h4>Aventuras en Loja</h4>
+              <p>Ubicación: Sur del país</p>
+              <p class="highlight">Estado: Inolvidable</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-file highlight-file">
+          <div class="file-cover">
+            <span class="file-icon">⭐</span>
+            <p>HOY_CUMPLE.dat</p>
+            <small>Estatus: Desbloqueado</small>
+          </div>
+          <div class="file-content">
+            <img src="assets/cumple.jpeg" alt="Feliz Cumpleaños Karen" class="real-photo"> 
+            <div class="memory-data">
+              <h4>Día Especial</h4>
+              <p>Objetivo: Celebrarte</p>
+              <p class="highlight">Mensaje: Te amo infinito</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
